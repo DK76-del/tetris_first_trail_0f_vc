@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <title>俄罗斯方块</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="logo" aria-hidden="true"></div>
+          <div class="title">
+            <div class="name">俄罗斯方块</div>
+            <div class="subtitle">键盘 / 触控都能玩</div>
+          </div>
+        </div>
+
+        <div class="top-actions">
+          <button id="btnPause" class="btn btn-ghost" type="button">暂停</button>
+          <button id="btnNew" class="btn btn-primary" type="button">新游戏</button>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="panel game">
+          <div class="gameWrap">
+            <canvas id="game" width="300" height="600" aria-label="游戏画布"></canvas>
+            <div class="overlay" id="overlay" aria-live="polite" hidden>
+              <div class="overlayCard">
+                <div class="overlayTitle" id="overlayTitle">暂停</div>
+                <div class="overlayHint" id="overlayHint">按 P / 空格 继续</div>
+                <div class="overlayActions">
+                  <button id="btnOverlayResume" class="btn btn-primary" type="button">继续</button>
+                  <button id="btnOverlayNew" class="btn btn-ghost" type="button">重新开始</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="touch">
+            <button class="pad btn btn-ghost" id="padLeft" type="button" aria-label="左移">◀</button>
+            <button class="pad btn btn-ghost" id="padRight" type="button" aria-label="右移">▶</button>
+            <button class="pad btn btn-ghost" id="padRotate" type="button" aria-label="旋转">⤾</button>
+            <button class="pad btn btn-ghost" id="padDown" type="button" aria-label="软降">▼</button>
+            <button class="pad btn btn-ghost" id="padDrop" type="button" aria-label="硬降">⤓</button>
+            <button class="pad btn btn-ghost" id="padHold" type="button" aria-label="暂存">H</button>
+          </div>
+        </section>
+
+        <aside class="panel sidebar">
+          <div class="card">
+            <div class="cardTitle">状态</div>
+            <div class="stats">
+              <div class="stat">
+                <div class="k">分数</div>
+                <div class="v" id="score">0</div>
+              </div>
+              <div class="stat">
+                <div class="k">等级</div>
+                <div class="v" id="level">1</div>
+              </div>
+              <div class="stat">
+                <div class="k">已消行</div>
+                <div class="v" id="lines">0</div>
+              </div>
+              <div class="stat">
+                <div class="k">最高分</div>
+                <div class="v" id="best">0</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card row">
+            <div>
+              <div class="cardTitle">下一块</div>
+              <canvas id="next" width="140" height="140" aria-label="下一块预览"></canvas>
+            </div>
+            <div>
+              <div class="cardTitle">暂存</div>
+              <canvas id="hold" width="140" height="140" aria-label="暂存预览"></canvas>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="cardTitle">操作</div>
+            <div class="help">
+              <div class="helpRow"><span class="key">←/→</span><span class="desc">左右移动</span></div>
+              <div class="helpRow"><span class="key">↑ / X</span><span class="desc">旋转</span></div>
+              <div class="helpRow"><span class="key">Z</span><span class="desc">反向旋转</span></div>
+              <div class="helpRow"><span class="key">↓</span><span class="desc">软降</span></div>
+              <div class="helpRow"><span class="key">Space</span><span class="desc">硬降</span></div>
+              <div class="helpRow"><span class="key">C / Shift</span><span class="desc">暂存</span></div>
+              <div class="helpRow"><span class="key">P</span><span class="desc">暂停/继续</span></div>
+              <div class="helpRow"><span class="key">R</span><span class="desc">重新开始</span></div>
+            </div>
+          </div>
+
+          <div class="footer">
+            <span>提示：手机上建议横屏。</span>
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <script src="./tetris.js" defer></script>
+  </body>
+</html>
